@@ -1,7 +1,7 @@
 # **Welcome to the OpeNNdd wiki!**
 #### Table of Contents
 1. [What is OpeNNdd?](#what-is-openndd)
-2. [Current Data Pipeline](data pipline)
+2. [Current Data Pipeline](data pipeline)
 3. [Voxelization](#voxelization)
 4. [Using the OpeNNdd Dataset Class](#using-the-openndd-dataset-class)
 5. [Using the OpeNNdd Model Class](#using-the-openndd-model-class)
