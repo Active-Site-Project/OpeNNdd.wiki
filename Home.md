@@ -16,13 +16,3 @@ on building an accurate machine learning model and optimized data pipeline for O
 more accessible, OpeNNdd aims to help crowdsource medical solutions for newly emerging and re-emerging diseases around the world
 
 ![VMDRender1](https://ibb.co/btDX6K)
-
-## Current Data Pipeline
-
-## Voxelization
-
-## Using the OpeNNdd Dataset Class
-Handle for the dataset used to train, validate and test a neural network on the OpeNNdd Platform. This class manages data diversity, randomness, and provides an easy to use batch retrieval system. Handles hdf5 files with either ligands, and labels datasets or pre-split with train_, test_ and val_ for the ligands and labels datasets (see examples) with 3D cubic shaped data NxNxNxC (Dimensions and number of channels can be easily specified). Data can be in a list fashion and a standard 70,20,10 split for train, test and validation respectively will be performed or the data can be pre-split, as explained prior, within the provided hdf5 as 3 datasets for each ligands and labels. Training, validation and Testing steps are calculated from the length of the dataset and the batch size specified. See code Examples
-
-## Using the OpeNNdd Model Class
-Used to easily declare Neural Networks in correlation with the OpeNNdd Dataset Class. For a specified architecture, just train and test the model, early stopping is implemented so the class will save the model with the lowest validation error and will stop training once the validation error has not improved for 10 epochs in a row. This class logs some important metrics such as the average error with respect to the error function provided, average mean absolute percent error, R^2, and some other pertinent information.
