@@ -1,1 +1,2 @@
-# OpeNNdd_Model
+## Using the OpeNNdd Model Class
+Used to easily declare Neural Networks in correlation with the OpeNNdd Dataset Class. For a specified architecture, just train and test the model, early stopping is implemented so the class will save the model with the lowest validation error and will stop training once the validation error has not improved for 10 epochs in a row. This class logs some important metrics such as the average error with respect to the error function provided, average mean absolute percent error, R^2, and some other pertinent information.
