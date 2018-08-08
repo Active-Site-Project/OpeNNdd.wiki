@@ -82,13 +82,13 @@ model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64
 * Variable is used for Early Stopping Regularization.
 * Anecdotally, values between 5 and 10 epochs seem to work well.
 
-`(model_name).test_r_squared` - Coefficient of determination across a test set/partition. (No units)
+`(model_name).test_r_squared` - Coefficient of determination across a test set/partition. 
 
-`(model_name).test_mse_arr` - Average mean squared error over the testing set. (Units: K<sub>d</sub><sup>2</sup>)
+`(model_name).test_mse_arr` - Average mean squared error over the testing set. 
 
-`(model_name).test_rmse_arr` - Average root mean squared error over the testing set. (Units: K<sub>d</sub>)
+`(model_name).test_rmse_arr` - Average root mean squared error over the testing set. 
 
-`(model_name).test_mape_arr` - Average mean absolute percentage error over the testing set. (Units: %)
+`(model_name).test_mape_arr` - Average mean absolute percentage error over the testing set.
 
 [Back to Top](#using-the-openndd-model-class)
 
