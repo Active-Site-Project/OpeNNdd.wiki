@@ -25,7 +25,7 @@ model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64
 `conv_layers` - (List of integers) Number of filters for each convolutional layer. 
 * Each element in the `conv_layers` list denotes a new layer in the network.
 
-`conv_kernels` - (List of integers) Kernel size of a cubic kernel for each layer. 
+`conv_kernels` - (List of integers) Each element specifies the side length of a cubic kernel for each layer. 
 * Each element in this list corresponds to a layer in the `conv_layers` list at the same index.
 * Ex: [3,5] will denote kernel sizes of shape: (3,3,3) and (5,5,5) for the first two convolutional layers of the network.
 
