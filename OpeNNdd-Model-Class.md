@@ -1,5 +1,10 @@
 # Using the OpeNNdd_Model Class
 
+#### Table of Contents
+1. [Class Initialization Example and Parameter Descriptions](##class-initialization-example-and-parameter-descriptions)
+2. [Important Class Variables](##important-class-variables)
+3. [Relevant Class Functions](##relevant-class-functions)
+
 ## Class Initialization Example and Parameter Descriptions:
 
 ``` python
@@ -62,6 +67,8 @@ model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64
 
 `id` - (Integer or Nonetype) Six-digit identifier for neural network. If class object is declared with an id, the model class will look for the model in the provided `storage_folder` and attempt to restore it.
 * Useful for testing or continuing to train an already existing model.
+
+[Back to Top](##using-the-openndd-model-class)
 
 ## Important Class Variables
 `(model_name).db` - OpeNNdd_Dataset object
