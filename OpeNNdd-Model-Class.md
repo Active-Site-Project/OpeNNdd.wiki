@@ -1,9 +1,9 @@
-# Using the OpeNNdd_Model Class
+# Using the OpeNNdd Model Class
 
 #### Table of Contents
-1. [Class Initialization Example and Parameter Descriptions](##class-initialization-example-and-parameter-descriptions)
-2. [Important Class Variables](##important-class-variables)
-3. [Relevant Class Functions](##relevant-class-functions)
+1. [Class Initialization Example and Parameter Descriptions](#class-initialization-example-and-parameter-descriptions)
+2. [Important Class Variables](#important-class-variables)
+3. [Relevant Class Functions](#relevant-class-functions)
 
 ## Class Initialization Example and Parameter Descriptions:
 
@@ -68,7 +68,7 @@ model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64
 `id` - (Integer or Nonetype) Six-digit identifier for neural network. If class object is declared with an id, the model class will look for the model in the provided `storage_folder` and attempt to restore it.
 * Useful for testing or continuing to train an already existing model.
 
-[Back to Top](##using-the-openndd-model-class)
+[Back to Top](#using-the-openndd-model-class)
 
 ## Important Class Variables
 `(model_name).db` - OpeNNdd_Dataset object
@@ -90,6 +90,8 @@ model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64
 
 `(model_name).test_mape_arr` - Average mean absolute percentage error over the testing set. (Units: %)
 
+[Back to Top](#using-the-openndd-model-class)
+
 ## Relevant Class Functions
 `(model_name).build_network()`
 * Summary - Initializes global tensorflow variables in an ordered dictionary based on the parameters the class object was declared with. If training a new model, writes model architecture to a file called `metrics.txt` located in `storage_folder/logs/(model id)/metrics/`
@@ -110,5 +112,5 @@ model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64
   * Generates a scatterplot of the actual vs predicted values in `storage_folder/logs/(model_id)/metrics/test_graph/`
   * Generates a text file containing the SDF filenames in the test set with the associated actual and predicted interaction energy for analysis in `storage_folder/logs/(model_id)/`
 
-
+[Back to Top](#using-the-openndd-model-class)
   
