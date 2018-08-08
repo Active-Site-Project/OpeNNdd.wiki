@@ -36,7 +36,7 @@ model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64
 * Each fire layer is a three-element list where the first element is the number of filters in the "squeeze layer" and the second two elements denote the number of 1x1x1 and 3x3x3 filters to use in the "expand layer". For more information on fire layers and their use in deep learning, refer to the paper: [_SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and <0.5MB model size_](https://arxiv.org/abs/1602.07360)
 
 `pool_layers` - (List of integers) Specifies the size of a cubic pooling filter (currently supports average and max pooling).
-* Ex: [2,2] will instantiate two pooling layers of shape (2,2,2). Currently the stride of a pooling layer is directly tied to it's shape.
+* Ex: [2,2] will instantiate two pooling layers of shape (2,2,2). Currently the stride of a pooling layer is directly tied to its shape.
 
 `dropout_layers` - (List of floats between 0 and 1) Specifies the percentage of parameters to keep for dropout regularization.
 * Declared as an independent layer and can be placed anywhere in the network (except for the output).
