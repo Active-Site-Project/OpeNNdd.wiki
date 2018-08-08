@@ -3,12 +3,15 @@
 ## Class Initialization Example and Parameter Descriptions:
 
 ``` python
+import tensorflow as tf
+from opeNNdd_model import OpeNNdd_Model
+
 model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64], 
                        conv_kernels=[5,5], fire_layers=[], pool_layers=[2,2], 
                        dropout_layers=[0.4], fc_layers=[128,1], 
                        loss_function=tf.losses.mean_squared_error,
                        optimizer=tf.train.AdamOptimizer(1e-4), ordering='CPCPDHH',
-                       storage_folder=MODEL_STORAGE_DIR, gpu_mode=True, db_mode='ru')
+                       storage_folder=MODEL_STORAGE_DIR, gpu_mode=True, db_mode='ru', id=None)
 ```
 `hdf5_file` - (String) Path to HDF5 File containing ligands and interaction energies
 
@@ -55,4 +58,50 @@ model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64
 * `su` - Set Unlinked: Single HDF5 file with pre-defined partitions for training, validation, and testing.
 * `ru` - Randomize Unlinked: Single file with no defined partitions (in which case program randomly will split the dataset 70/10/20) 
 * `l` - Linked: HDF5 file that externally links multiple smaller HDF5 files. Currently there is no support for predefined partitioning of linked HDF5 files. The advantage of using a linked dataset is that it is possible to parallelize the voxelization process.
+* If dataset has pre-defined partitions, partitions should be called 'train_ligands','train_labels','val_ligands','val_labels','test_ligands', 'test_labels'
 
+`id` - (Integer or Nonetype) Six-digit identifier for neural network. If class object is declared with an id, the model class will look for the model in the provided `storage_folder` and attempt to restore it.
+* Useful for testing or continuing to train an already existing model.
+
+## Important Class Variables
+`(model_name).db` - OpeNNdd_Dataset object
+* Allows user to access all variables specified in the OpeNNdd_Dataset (batch size, voxel grid dimensions, number of channels, number of data members, etc.)
+* (model_name).db.(var_name)
+
+`(model_name).id` - Numerical Identifier for declared model.
+* If dataset is not pre-partitioned, do not change this after declaring the model as the initial shuffling of the dataset is based on the id.
+
+`(model_name).stop_threshold` - If the validation accuracy is not improving, this variable specifies the number of epochs that the model should continue to train (without saving the model) before stopping.
+* Variable is used for Early Stopping Regularization.
+* Anecdotally, values between 5 and 10 epochs seem to work well.
+
+`(model_name).test_r_squared` - Coefficient of determination across a test set/partition. (No units)
+
+`(model_name).test_mse_arr` - Average mean squared error over the testing set. (Units: K<sub>d</sub><sup>2</sup>)
+
+`(model_name).test_rmse_arr` - Average root mean squared error over the testing set. (Units: K<sub>d</sub>)
+
+`(model_name).test_mape_arr` - Average mean absolute percentage error over the testing set. (Units: %)
+
+## Relevant Class Functions
+`(model_name).build_network()`
+* Summary - Initializes global tensorflow variables in an ordered dictionary based on the parameters the class object was declared with. If training a new model, writes model architecture to a file called `metrics.txt` located in `storage_folder/logs/(model id)/metrics/`
+* Inputs - None
+* Outputs - None
+
+`(model_name).train()`
+* Summary - Trains and validates the model on a specified HDF5 database with a supported internal structure.
+  * Employs Early Stopping Regularization - Function contains a local variable that is reset to 0 every time the model's validation mean squared error (mse) improves, and increments by 1 when the validation mse does not improve.
+  * If the local variable becomes larger than `stop_threshold`, training stops and final metrics are recorded.
+  * Model only saves when validation accuracy improves to prevent overfitting. 
+  * Training metrics are saved to `storage_folder/logs/(model_id)/metrics/val/`.
+  * Certain graphs are also saved to this directory every 5 epochs in case an error occurs during training.
+
+`(model_name).test()`
+* Summary - Tests the model on a specified HDF5 database with a supported internal structure.
+  * Feeds all of the data in the test set through the network once and records error metrics to `storage_folder/logs/(model_id)/metrics/metrics.txt`.
+  * Generates a scatterplot of the actual vs predicted values in `storage_folder/logs/(model_id)/metrics/test_graph/`
+  * Generates a text file containing the SDF filenames in the test set with the associated actual and predicted interaction energy for analysis in `storage_folder/logs/(model_id)/`
+
+
+  
