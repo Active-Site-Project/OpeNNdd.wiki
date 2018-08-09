@@ -6,7 +6,12 @@
 3. [Relevant Class Functions](#relevant-class-functions)
 
 ## Class Initialization Example and Parameter Descriptions:
+``` python
+from opeNNdd_dataset import OpeNNdd_Dataset`
 
+dataset = OpeNNdd_Dataset(hdf5_file='/path/to/data', batch_size=25
+                          )
+```
 
 ## Important Class Variables
 
