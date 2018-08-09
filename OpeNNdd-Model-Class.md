@@ -11,12 +11,12 @@
 import tensorflow as tf
 from opeNNdd_model import OpeNNdd_Model
 
-model =  OpeNNdd_Model(hdf5_file=path/to/data, batch_size=25, conv_layers=[32,64], 
+model =  OpeNNdd_Model(hdf5_file='path/to/data', batch_size=25, conv_layers=[32,64], 
                        conv_kernels=[5,5], fire_layers=[], pool_layers=[2,2], 
                        dropout_layers=[0.4], fc_layers=[128,1], 
                        loss_function=tf.losses.mean_squared_error,
                        optimizer=tf.train.AdamOptimizer(1e-4), ordering='CPCPDHH',
-                       storage_folder=MODEL_STORAGE_DIR, gpu_mode=True, db_mode='ru', id=None)
+                       storage_folder='path/to/storage_dir', gpu_mode=True, db_mode='ru', id=None)
 ```
 `hdf5_file` - (String) Path to HDF5 File containing ligands and interaction energies
 
