@@ -46,7 +46,11 @@ eg. labels shape = (numOfLigands, classes)
 eg. ligands shape = (numOfLigands, grid_dim, grid_dim, grid_dim, channels)
 
 ## Relevant Class Functions
+`next_train_batch()` - Return batch_size amount of ligands, labels, and filenames for the training set.
 
+`next_val_batch()` - Return batch_size amount of ligands, labels, and filenames for the validation set.
+
+`next_test_batch()` - Return batch_size amount of ligands, labels, and filenames for the testing set.
 
 [Back to Top](#using-the-openndd-model-class)
   
