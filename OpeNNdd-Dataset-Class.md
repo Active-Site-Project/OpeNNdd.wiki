@@ -29,15 +29,15 @@ If dataset has pre-defined partitions, partitions should be called 'train_ligand
 * Six digit - Id is related to a model. Six digit ids are used for models and if we want we can also relate them to a dataset and recover indices used to train/test/validate a particular model.
 
 ## Important Class Variables
-`train_split` - Percentage of the dataset to be used for training. Used when dataset has `mode='ru'`.
+`train_split` - Percentage of the dataset to be used for training. Used when OpeNNdd_Dataset has `mode='ru'`.
 
-`val_split` - Percentage of the dataset to be used for validation. Used when dataset has `mode='ru'`.
+`val_split` - Percentage of the dataset to be used for validation. Used when OpeNNdd_Dataset has mode='ru'.
 
-`test_split` - Percentage of the dataset to be used for testing. Used when dataset has `mode='ru'`.
+`test_split` - Percentage of the dataset to be used for testing. Used when OpeNNdd_Dataset has mode='ru'.
 
-`grid_dim`
+`grid_dim` - Cubic dimensions of the 'ligands' dataset in the hdf5 file. eg. ligands shape = (numOfLigands, grid_dim, grid_dim, grid_dim, numOfClassifications)
 
-`classes`
+`classes` - Number of classifications for this dataset. ligands shape = (numOfLigands, grid_dim, grid_dim, grid_dim, classes)
 
 `channels`
 
