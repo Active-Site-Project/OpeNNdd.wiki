@@ -28,6 +28,8 @@ If dataset has pre-defined partitions, partitions should be called 'train_ligand
 * 99999 - Default when no id provided. Thus, will always be same shuffle on a particular dataset.
 * Six digit - Id is related to a model. Six digit ids are used for models and if we want we can also relate them to a dataset and recover indices used to train/test/validate a particular model.
 
+[Back to Top](#using-the-openndd-dataset-class)
+
 ## Important Class Variables
 `train_split` - Percentage of the dataset to be used for training when `mode='ru'`.
 
@@ -45,6 +47,8 @@ eg. labels shape = (numOfLigands, classes)
 `channels` - Number of channels of information used in data representation,\
 eg. ligands shape = (numOfLigands, grid_dim, grid_dim, grid_dim, channels)
 
+[Back to Top](#using-the-openndd-dataset-class)
+
 ## Relevant Class Functions
 `next_train_batch()` - Return batch_size amount of ligands, labels, and filenames for the training set.
 
@@ -52,5 +56,5 @@ eg. ligands shape = (numOfLigands, grid_dim, grid_dim, grid_dim, channels)
 
 `next_test_batch()` - Return batch_size amount of ligands, labels, and filenames for the testing set.
 
-[Back to Top](#using-the-openndd-model-class)
+[Back to Top](#using-the-openndd-dataset-class)
   
