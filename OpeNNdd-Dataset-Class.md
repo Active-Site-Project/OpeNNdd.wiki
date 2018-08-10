@@ -1,4 +1,4 @@
-# Using the OpeNNdd Model Class
+# Using the OpeNNdd Dataset Class
 
 #### Table of Contents
 1. [Class Initialization Example and Parameter Descriptions](#class-initialization-example-and-parameter-descriptions)
