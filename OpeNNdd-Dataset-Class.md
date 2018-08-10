@@ -29,7 +29,8 @@ If dataset has pre-defined partitions, partitions should be called 'train_ligand
 * Six digit - Id is related to a model. Six digit ids are used for models and if we want we can also relate them to a dataset and recover indices used to train/test/validate a particular model.
 
 ## Important Class Variables
-`train_split` - Percentage of the dataset to be used for training. Used when OpeNNdd_Dataset has `mode='ru'`.
+`train_split` - Percentage of the dataset to be used for training. Used when OpeNNdd_Dataset has 
+`mode='ru'`.
 
 `val_split` - Percentage of the dataset to be used for validation. Used when OpeNNdd_Dataset has mode='ru'.
 
