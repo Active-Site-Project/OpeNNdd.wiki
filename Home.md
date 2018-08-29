@@ -15,4 +15,4 @@ inhibitors that may be useful in creating medicine for treating viral diseases. 
 on building an accurate machine learning model and optimized data pipeline for OpeNNdd. By making the process of designing medicine
 more accessible, OpeNNdd aims to help crowdsource medical solutions for newly emerging and re-emerging diseases around the world
 
-![VMDRender1](https://ibb.co/btDX6K)
+![VMDRender1](https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/Construct_01_View_03.jpg)
