@@ -22,3 +22,10 @@ more accessible, OpeNNdd aims to help crowdsource medical solutions for newly em
 <p align="center">
 (<i>VMD Rendering of student-designed ligand in the SARS-3CL Protease Active Site</i>)
 </p>
+
+## Specific Goals
+The general intuition behind the OpeNNdd project is that a student/scientist will interactively model a 3D chemical structure inside a visualization of the target active site. They will then submit their idea and quickly receive some metrics (toxicity, chemical viability, interaction energy between ligand and active site) on how the structure is would perform as a therapeutic. They can use this information to iteratively change the structure based on feedback provided by the metrics.
+
+Some of these metrics require quantum-mechanical calculations to be accurate, and these calculations currently take upwards of five minutes to compute. For the rapid design process envisioned for users in OpeNNdd, such long return times for these calculations are not feasible. Therefore, we are attempting to build a machine learning model that can quickly and accurately approximate these calculations. Specifically, we are exploring 3D convolutional neural networks on account of their ability to capture spacial relationships within data. For more information regarding our training/validation/testing database, refer to the [Current Data Pipeline](data-pipeline) page.
+
+[Back to Top](#welcome-to-the-openndd-wiki)
