@@ -16,5 +16,5 @@ on building an accurate machine learning model and optimized data pipeline for O
 more accessible, OpeNNdd aims to help crowdsource medical solutions for newly emerging and re-emerging diseases around the world.
 
 <p align="center">
-<img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/Construct_01_View_03.jpg" width="40%">
+<img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/Construct_01_View_03.jpg" width="50%">
 </p>
