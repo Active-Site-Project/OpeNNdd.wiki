@@ -3,6 +3,7 @@
 1. [Molecular Mechanics Dataset](#molecular-mechanics-dataset)
 2. [Quantum Mechanics Dataset](#quantum-mechanics-dataset)
 3. [Pipeline](#pipeline)
+4. [Pipeline Visualization](#pipeline-visualization)
 
 ## Molecular Mechanics Dataset:
 *  As a primer to training a neural network on quantum mechanical calculations (i.e. while the QM data is generated on the Cori supercomputer at Lawrence Berkeley National Lab), our team has been using interaction energies generated using molecular mechanics.
@@ -43,5 +44,35 @@ storing the images takes a long time we parallelized this process and
 currently have 511 externally linked HDF5 files.
 * The 3D images are extracted in batches from this linked HDF5 dataset and
 fed into our convolutional neural network.
+
+## Pipeline Visualization
+<p align="center"><img src="https://i.gyazo.com/c71347b7d74c641577f411795042e0b7.png" width="40%"></p>
+<p align="center">(<i>Example of SDF file for a ligand in a given pose with an associated interaction energy.</i>) </p>
+
+<p align="center"><img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/arrow.png" width="5%">
+</p>
+
+<p align="center"><img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/ligandpointcloud.png" width="40%"></p>
+<p align="center">(<i>Voxelize SDF File.</i>) </p>
+
+<p align="center"><img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/arrow.png" width="5%">
+</p>
+
+<p align="center"><img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/ligandvoxel.png" width="50%"></p>
+<p align="center">(<i>Generate electron point cloud for each atom in SDF file.</i>) </p>
+
+<p align="center"><img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/arrow.png" width="5%">
+</p>
+
+<p align="center"><img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/ligandactivesitevoxel.png" width="50%"></p>
+<p align="center">(<i>Voxelize cached active site, stored in hdf5 file, along with ligand.</i>) </p>
+
+<p align="center"><img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/arrow.png" width="5%">
+</p>
+
+<p align="center"><img src="https://s3-eu-west-1.amazonaws.com/com.cambridgespark.content/tutorials/convolutional-neural-networks-with-keras/figures/cnn.png" width="50%"></p>
+<p align="center">(<i>Feed 3D image in convolutional neural network</i>) </p>
+
+CNN Image Source: https://cambridgespark.com/content/tutorials/convolutional-neural-networks-with-keras/index.html
 
 [Back to Top](#data-pipeline)
