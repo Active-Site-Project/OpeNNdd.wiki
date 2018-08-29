@@ -18,3 +18,7 @@ more accessible, OpeNNdd aims to help crowdsource medical solutions for newly em
 <p align="center">
 <img src="https://github.com/Active-Site-Project/OpeNNdd/blob/master/wiki/images/Construct_01_View_03.jpg" width="50%">
 </p>
+
+<p align="center">
+(<i>VMD Rendering of student-designed ligand in the SARS-3CL Protease Active Site</i>)
+</p>
